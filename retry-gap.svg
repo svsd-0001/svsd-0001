@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" role="img" aria-labelledby="name desc">
+  <title id="name">MCP retry gap with 250 ms configured</title>
+  <desc id="desc">The median time between tool requests rose from 1.9 to 253.9 milliseconds with the fix in OpenAI Agents Python PR 6842. Five local runs, MCP 2.4.0, error -32000.</desc>
+  <defs>
+    <pattern id="grid" width="52" height="16" patternUnits="userSpaceOnUse" x="336" y="108">
+      <path d="M.6 0v5" stroke="#42494f" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="signal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop stop-color="#25564f"/><stop offset="1" stop-color="#80f4cf"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="958" height="248" rx="18" fill="#090c10" stroke="#30383e" stroke-width="2"/>
+  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace">
+    <g fill="#e8edef" font-size="24" letter-spacing="1.6" font-weight="bold">
+      <path d="M34 47h13l6-14 8 26 7-20 4 8h13" stroke="#80f4cf" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+      <text x="101" y="55">SV#SD</text>
+      <text x="220" y="55" fill="#9eaab6" font-weight="normal" letter-spacing=".5">MCP 2.4.0 / -32000</text>
+    </g>
+    <text x="924" y="55" text-anchor="end" fill="#f3f5f7" font-size="24">250 ms configured</text>
+    <path d="M36 83h888" stroke="#323941"/>
+    <rect x="335" y="102" width="582" height="120" fill="url(#grid)" opacity=".8"/>
+    <path d="M336 133h584M336 197h584" stroke="#3b4248" stroke-width="2"/>
+    <path d="M336 105v112" stroke="#66727b" stroke-width="1.5"/>
+    <path d="M856 76v145" stroke="#e8edef" stroke-width="1.7" stroke-dasharray="4,6"/>
+    <path d="M849 82h14l-7 9z" fill="#e8edef"/>
+    <g font-family="system-ui, 'DejaVu Sans', sans-serif" font-size="28" fill="#e6ebf0">
+      <text x="36" y="142">Before</text>
+      <text x="36" y="206">After</text>
+    </g>
+    <g text-anchor="end" font-size="30" font-weight="bold">
+      <text x="301" y="143" fill="#ffb38b">1.9 ms</text>
+      <text x="301" y="207" fill="#80f4cf">253.9 ms</text>
+    </g>
+    <path d="M336 197h528.112" stroke="url(#signal)" stroke-width="6"/>
+    <circle cx="339.952" cy="133" r="8" fill="#ffb38b" stroke="#090c10" stroke-width="2"/>
+    <circle cx="864.112" cy="197" r="9" fill="#80f4cf" stroke="#090c10" stroke-width="2"/>
+  </g>
+</svg>
