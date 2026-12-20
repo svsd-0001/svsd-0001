@@ -8,10 +8,10 @@
 
 For one checkout call, the mock store received one request by default and two with one SDK retry enabled.
 
-[Checkout test](https://github.com/rikkoradcliff/onesend-retry-after) · [Lost reply](https://github.com/openai/openai-agents-python/issues/6735#issuecomment-7872433715) · [ACP #344](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/issues/344#issuecomment-7891762574) · [ACP #345](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/pull/345#issuecomment-7891800758)
+[Checkout test](https://github.com/svsd-0001/onesend-retry-after) · [Lost reply](https://github.com/openai/openai-agents-python/issues/6735#issuecomment-7872433715) · [ACP #344](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/issues/344#issuecomment-7891762574) · [ACP #345](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/pull/345#issuecomment-7891800758)
 
 ### OpenAI Cookbook
 
 [Ten regression tests](https://github.com/openai/openai-cookbook/issues/3332#issuecomment-7874517085) passed on a local patch for keyword extraction and trace timestamps.
 
-[Test notes](https://github.com/rikkoradcliff/agent-eval-portfolio)
+[Test notes](https://github.com/svsd-0001/agent-eval-portfolio)
