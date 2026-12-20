@@ -13,7 +13,7 @@
   <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace">
     <g fill="#e8edef" font-size="24" letter-spacing="1.6" font-weight="bold">
       <path d="M34 47h13l6-14 8 26 7-20 4 8h13" stroke="#80f4cf" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
-      <text x="101" y="55">SV#SD</text>
+      <text x="101" y="55">n = 5</text>
       <text x="220" y="55" fill="#9eaab6" font-weight="normal" letter-spacing=".5">MCP 2.4.0 / -32000</text>
     </g>
     <text x="924" y="55" text-anchor="end" fill="#f3f5f7" font-size="24">250 ms configured</text>
