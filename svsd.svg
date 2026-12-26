@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="387" viewBox="0 0 800 258" role="img" aria-labelledby="title">
+<title id="title">SV#SD</title>
+<rect x="0" y="0" width="292" height="258" fill="#B8C98A"/>
+<rect x="292" y="0" width="216" height="258" fill="#365447"/>
+<rect x="508" y="0" width="292" height="258" fill="#7650A8"/>
+<g transform="translate(34 33) scale(1.1 1.2)"><path fill-rule="evenodd" transform="translate(0)" fill="#365447" d="M98 54H60V37Q60 28 50 28Q40 28 40 37V44C40 54 49 58 61 66L73 74C91 86 99 97 99 117V124Q99 162 50 162Q1 162 1 124V105H40V123Q40 132 50 132Q60 132 60 123V116C60 106 54 102 41 93L29 85C10 72 2 62 2 42V35Q2 -2 50 -2Q98 -2 98 35Z"/>
+<path fill-rule="evenodd" transform="translate(104)" fill="#365447" d="M0 0H40L51 111L62 0H102L80 160H22Z"/></g>
+<g transform="translate(318 33) scale(1.36 1.2)"><path fill-rule="evenodd" transform="translate(0)" fill="#B8C98A" d="M36 0H62L56 35H81L87 0H113L107 35H129L124 63H102L96 97H118L113 125H91L85 160H59L65 125H40L34 160H8L14 125H-8L-3 97H19L25 63H3L8 35H30ZM51 63L45 97H70L76 63Z"/></g>
+<g transform="translate(542 33) scale(1.1 1.2)"><path fill-rule="evenodd" transform="translate(0)" fill="#B8C98A" d="M98 54H60V37Q60 28 50 28Q40 28 40 37V44C40 54 49 58 61 66L73 74C91 86 99 97 99 117V124Q99 162 50 162Q1 162 1 124V105H40V123Q40 132 50 132Q60 132 60 123V116C60 106 54 102 41 93L29 85C10 72 2 62 2 42V35Q2 -2 50 -2Q98 -2 98 35Z"/>
+<path fill-rule="evenodd" transform="translate(106)" fill="#B8C98A" d="M0 0H50Q98 0 98 42V118Q98 160 50 160H0ZM39 30V130H47Q59 130 59 117V43Q59 30 47 30Z"/></g>
+</svg>
