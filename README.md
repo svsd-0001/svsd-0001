@@ -1,5 +1,11 @@
 ![SV#SD](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/svsd.svg)
 
+## [Trace Keys](https://github.com/svsd-0001/agent-eval-portfolio) · Offline retry checker
+
+Did a retry change keys? Did two purchases share one? Check CSV, JSONL or JSON locally. Export a two-row example with fresh labels or run the same check in CI.
+
+[**Download the kit**](https://github.com/svsd-0001/agent-eval-portfolio/releases/download/trace-keys-v0.1.0/trace-keys-0.1.0.zip) · [See the viewer](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.png) · [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages) · [How it's tested](https://github.com/svsd-0001/agent-eval-portfolio#how-the-counter-is-checked) · [Русский](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/TRACE-RU.md)
+
 ## OpenAI Agents SDK · MCP retries
 
 **svsd-0001** [reported the early retry](https://github.com/openai/openai-agents-python/issues/6840), [checked four MCP versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) and [retested the patch](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446). With 250 ms configured, the median gaps changed from **1.9 to 253.9 ms** and **2.3 to 255.4 ms**.
@@ -9,12 +15,6 @@
 [![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
 
 [Maintainer response](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7899872880) · [45 release measurements](https://github.com/svsd-0001/onesend-retry-after/blob/a48ab063712c3b7db95e3d27ecd7e449e780641f/samples.txt) · [Reproduce](https://github.com/svsd-0001/onesend-retry-after#reproduce-the-comparison)
-
-## [Request keys](https://github.com/svsd-0001/agent-eval-portfolio) · One file, no dependencies
-
-Did two retries use different keys? Did two purchases share one? A local checker reports the first conflicting pair in each category.
-
-[Node CLI](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.cjs) · [Six attempts](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/late-retry.json) · [44,168 checks against direct enumeration](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.test.cjs) · [CI results](https://github.com/svsd-0001/agent-eval-portfolio/actions/runs/52017521446)
 
 ## [OneSend](https://github.com/svsd-0001/OneSend) · Lost replies
 
