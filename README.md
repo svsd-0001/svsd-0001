@@ -1,10 +1,18 @@
-## OpenAI Agents SDK · MCP
+## OpenAI Agents SDK · MCP retries
 
-Two MCP errors triggered early retries. With **250 ms** configured, the median gaps were **1.9 ms** and **2.3 ms** on the stock client.
+**svsd-0001** [reported the early retry](https://github.com/openai/openai-agents-python/issues/6840), [checked four MCP versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) and [retested the patch](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446). With 250 ms configured, the median gaps changed from **1.9 to 253.9 ms** and **2.3 to 255.4 ms**.
 
-[![Median gap between tool requests over five runs on MCP 2.4.0. For error -32000 the gap changed from 1.9 to 253.9 ms. For -32001 it changed from 2.3 to 255.4 ms.](retry-gap.svg)](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446)
+[markstuart-oai’s fix](https://github.com/openai/openai-agents-python/pull/6842) shipped in [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0). A separate release comparison follows.
 
-[Report](https://github.com/openai/openai-agents-python/issues/6840) · [Versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) · [Maintainer’s fix](https://github.com/openai/openai-agents-python/pull/6842) · [Retest](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446)
+[![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
+
+[Maintainer response](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7899872880) · [45 release measurements](https://github.com/svsd-0001/onesend-retry-after/blob/main/samples.txt) · [Reproduce](https://github.com/svsd-0001/onesend-retry-after#reproduce-the-comparison)
+
+## [Request keys](https://github.com/svsd-0001/agent-eval-portfolio) · One file, no dependencies
+
+Did two retries use different keys? Did two purchases share one? A local checker reports the first conflicting pair in each category.
+
+[Node CLI](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.cjs) · [Six attempts](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/late-retry.json) · [44,168 checks against direct enumeration](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.test.cjs)
 
 ## [OneSend](https://github.com/svsd-0001/OneSend) · Lost replies
 
@@ -22,8 +30,8 @@ Each call carries the same amount. Each letter identifies an approved purchase.
 
 ## Test notes
 
-- [Stripe](https://github.com/stripe/ai/issues/612#issuecomment-8095082238) · Which retries reuse the original request key?
-- [Vercel AI SDK](https://github.com/vercel/ai/issues/26220#issuecomment-8095035123) · Two tool calls in a single step, with one approval or two.
+- [Stripe](https://github.com/stripe/ai/issues/612#issuecomment-8104155651) · Which retries reuse the original request key?
+- [Vercel AI SDK](https://github.com/vercel/ai/issues/26220#issuecomment-8095035123) · Two writes before the first stop check. [Documentation PR](https://github.com/vercel/ai/pull/26829) · [Test](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/step-boundary.test.mjs)
 - [Agentic Commerce Protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/issues/344#issuecomment-8095074016) · When to check a session after a checkout error.
 - [OpenAI Cookbook](https://github.com/openai/openai-cookbook/issues/3332#issuecomment-7874517085) · Ten offline tests on a local patch for keyword extraction and trace timestamps.
 

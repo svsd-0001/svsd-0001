@@ -1,51 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" role="img" aria-labelledby="title description">
-  <title id="title">Median gap between tool requests in OpenAI Agents Python</title>
-  <desc id="description">Five local runs per case with MCP 2.4.0 and a configured delay of 250 ms. For error -32000 the median gap rose from 1.9 to 253.9 ms. For -32001 it rose from 2.3 to 255.4 ms.</desc>
-  <defs>
-    <linearGradient id="track">
-      <stop stop-color="#f8ac80" stop-opacity=".45"/>
-      <stop offset=".35" stop-color="#55787b" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#71f3c4"/>
-    </linearGradient>
-    <pattern id="grid" width="60" height="12" patternUnits="userSpaceOnUse" x="320" y="0">
-      <path d="M.6 0v5" stroke="#698198" stroke-width="1.2" opacity=".55"/>
-    </pattern>
-  </defs>
-  <rect x="1" y="1" width="838" height="244" rx="16" stroke="#303b48" stroke-width="2" fill="#0b1017"/>
-  <g font-family="ui-monospace, 'DejaVu Sans Mono', monospace" fill="#f2f6fa">
-    <g font-size="21">
-      <path d="M26 35h9l5-12 8 25 6-20 4 7h11" fill="none" stroke="#76e7c2" stroke-linejoin="round" stroke-width="3"/>
-      <text x="82" y="42" font-weight="bold">Median gap</text>
-      <text x="812" y="42" text-anchor="end" fill="#bfcedc">MCP 2.4.0 · 5 runs</text>
-    </g>
-    <path d="M26 65h788" stroke="#303b48"/>
-    <g font-size="20" fill="#b7c5d3">
-      <text x="27" y="101">Error</text>
-      <text x="270" y="101" text-anchor="end">Before</text>
-      <text x="620" y="101" text-anchor="end">250 ms target</text>
-      <text x="812" y="101" text-anchor="end">With fix</text>
-    </g>
-    <g font-size="27">
-      <text x="25" y="154">-32000</text>
-      <text x="25" y="214">-32001</text>
-    </g>
-    <g font-size="26" text-anchor="end" font-weight="bold">
-      <text x="270" y="154" fill="#ffb28b">1.9 ms</text>
-      <text x="270" y="214" fill="#ffb28b">2.3 ms</text>
-      <text x="814" y="154" fill="#78f3c6">253.9 ms</text>
-      <text x="814" y="214" fill="#78f3c6">255.4 ms</text>
-    </g>
-  </g>
-  <!-- Linear scale. x = 320 + 1.2 * milliseconds. -->
-  <rect x="320" y="119" width="327" height="108" fill="url(#grid)"/>
-  <path d="M320 120v104M320 145h327M320 205h327" fill="none" stroke="#364651" stroke-width="1.5"/>
-  <path d="M620 113v112" stroke="#e0e9f2" stroke-dasharray="4 5" stroke-width="1.5"/>
-  <path d="M614 111h12l-6 7z" fill="#e0e9f2"/>
-  <path d="M322.28 145H624.68M322.76 205H626.48" stroke="url(#track)" stroke-width="4"/>
-  <g stroke="#0b1017" stroke-width="2">
-    <circle cx="322.28" cy="145" r="7" fill="#ffb28b"/>
-    <circle cx="322.76" cy="205" r="7" fill="#ffb28b"/>
-    <circle cx="624.68" cy="145" r="8" fill="#78f3c6"/>
-    <circle cx="626.48" cy="205" r="8" fill="#78f3c6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="359" viewBox="0 0 800 359" role="img" aria-labelledby="title description">
+  <title id="title">MCP retry gap by Agents SDK version</title>
+  <desc id="description">Median time in milliseconds across five samples. Columns show errors -32000, -32001 and control -32603. Rows show 0.28.0 with 2.40, 1.74, 251.55, 0.29.0 with 255.24, 254.17, 251.31, 0.30.0 with 255.36, 254.66, 251.97. Marks indicate the configured 250 ms delay.</desc>
+  <rect x="1" y="1" width="798" height="357" fill="#0A0A0A" rx="15" stroke="#272923" stroke-width="2"/>
+  <g font-family="ui-monospace, DejaVu Sans Mono, monospace">
+    <rect x="27" y="25" width="7" height="26" rx="2" fill="#B6FF00"/>
+    <text x="49" y="47" text-anchor="start" font-size="29" fill="#F6F7F1" font-weight="bold">MCP retry gap</text>
+    <text x="770" y="46" text-anchor="end" font-size="21" fill="#BFC1BA">Median of 5 runs  /  ms</text>
+    <path d="M27 69L773 69" stroke="#3A3C36" stroke-width="1"/>
+    <text x="27" y="107" text-anchor="start" font-size="21" fill="#BFC1BA">Agents SDK</text>
+    <text x="194" y="107" text-anchor="start" font-size="22" fill="#BFC1BA">-32000</text>
+    <text x="394" y="107" text-anchor="start" font-size="22" fill="#BFC1BA">-32001</text>
+    <text x="594" y="107" text-anchor="start" font-size="22" fill="#BFC1BA">-32603</text>
+    <text x="759" y="107" text-anchor="end" font-size="18" fill="#BFC1BA">ctrl</text>
+    <text x="27" y="157" text-anchor="start" font-size="26" fill="#F6F7F1" font-weight="bold">0.28.0</text>
+    <text x="194" y="153" text-anchor="start" font-size="27" fill="#F6F7F1" font-weight="bold">2.40</text>
+    <rect x="194" y="164" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="194" y="164" width="1.44" height="7" rx="0" fill="#F6F7F1"/>
+    <rect x="194" y="161" width="2" height="13" rx="0" fill="#F6F7F1"/>
+    <path d="M344 159L344 175" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="394" y="153" text-anchor="start" font-size="27" fill="#F6F7F1" font-weight="bold">1.74</text>
+    <rect x="394" y="164" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="394" y="164" width="1.04" height="7" rx="0" fill="#F6F7F1"/>
+    <rect x="394" y="161" width="2" height="13" rx="0" fill="#F6F7F1"/>
+    <path d="M544 159L544 175" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="594" y="153" text-anchor="start" font-size="27" fill="#BFC1BA" font-weight="bold">251.55</text>
+    <rect x="594" y="164" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="594" y="164" width="150.93" height="7" rx="0" fill="#BFC1BA"/>
+    <path d="M744 159L744 175" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="27" y="221" text-anchor="start" font-size="26" fill="#F6F7F1" font-weight="bold">0.29.0</text>
+    <text x="194" y="217" text-anchor="start" font-size="27" fill="#B6FF00" font-weight="bold">255.24</text>
+    <rect x="194" y="228" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="194" y="228" width="153.14" height="7" rx="0" fill="#B6FF00"/>
+    <path d="M344 223L344 239" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="394" y="217" text-anchor="start" font-size="27" fill="#B6FF00" font-weight="bold">254.17</text>
+    <rect x="394" y="228" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="394" y="228" width="152.5" height="7" rx="0" fill="#B6FF00"/>
+    <path d="M544 223L544 239" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="594" y="217" text-anchor="start" font-size="27" fill="#BFC1BA" font-weight="bold">251.31</text>
+    <rect x="594" y="228" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="594" y="228" width="150.79" height="7" rx="0" fill="#BFC1BA"/>
+    <path d="M744 223L744 239" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="27" y="285" text-anchor="start" font-size="26" fill="#F6F7F1" font-weight="bold">0.30.0</text>
+    <text x="194" y="281" text-anchor="start" font-size="27" fill="#B6FF00" font-weight="bold">255.36</text>
+    <rect x="194" y="292" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="194" y="292" width="153.22" height="7" rx="0" fill="#B6FF00"/>
+    <path d="M344 287L344 303" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="394" y="281" text-anchor="start" font-size="27" fill="#B6FF00" font-weight="bold">254.66</text>
+    <rect x="394" y="292" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="394" y="292" width="152.8" height="7" rx="0" fill="#B6FF00"/>
+    <path d="M544 287L544 303" stroke="#F6F7F1" stroke-width="1.7"/>
+    <text x="594" y="281" text-anchor="start" font-size="27" fill="#BFC1BA" font-weight="bold">251.97</text>
+    <rect x="594" y="292" width="165" height="7" rx="2" fill="#363833"/>
+    <rect x="594" y="292" width="151.18" height="7" rx="0" fill="#BFC1BA"/>
+    <path d="M744 287L744 303" stroke="#F6F7F1" stroke-width="1.7"/>
+    <path d="M27 316L773 316" stroke="#3A3C36" stroke-width="1"/>
+    <text x="27" y="344" text-anchor="start" font-size="18" fill="#BFC1BA">MCP 2.4.0</text>
+    <rect x="489" y="335" width="33" height="5" rx="2" fill="#51534C"/>
+    <path d="M511 329L511 346" stroke="#F6F7F1" stroke-width="2"/>
+    <text x="771" y="344" text-anchor="end" font-size="19" fill="#BFC1BA">250 ms configured</text>
   </g>
 </svg>
