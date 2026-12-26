@@ -1,10 +1,12 @@
+![SV#SD](https://github.com/svsd-0001/svsd-0001/raw/d48694fe5547e6a86479353ef40acf7dcb627d22/svsd.svg)
+
 ## OpenAI Agents SDK · MCP retries
 
 **svsd-0001** [reported the early retry](https://github.com/openai/openai-agents-python/issues/6840), [checked four MCP versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) and [retested the patch](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446). With 250 ms configured, the median gaps changed from **1.9 to 253.9 ms** and **2.3 to 255.4 ms**.
 
 [markstuart-oai’s fix](https://github.com/openai/openai-agents-python/pull/6842) shipped in [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0). [GitHub Actions reproduced the change](https://github.com/svsd-0001/onesend-retry-after/actions/runs/52017584637) across three releases.
 
-[![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/cf0748d1fdfd0d44d82f16960fbb2de4d0342f1a/retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
+[![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/d48694fe5547e6a86479353ef40acf7dcb627d22/retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
 
 [Maintainer response](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7899872880) · [45 release measurements](https://github.com/svsd-0001/onesend-retry-after/blob/a48ab063712c3b7db95e3d27ecd7e449e780641f/samples.txt) · [Reproduce](https://github.com/svsd-0001/onesend-retry-after#reproduce-the-comparison)
 
