@@ -1,10 +1,10 @@
 ![SV#SD](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/svsd.svg)
 
-## [Trace Keys](https://github.com/svsd-0001/agent-eval-portfolio) · Offline retry checker
+## [Trace Keys](https://svsd-0001.github.io/agent-eval-portfolio/) · Interactive retry demo
 
-Did a retry change keys? Did two purchases share one? Check CSV, JSONL or JSON locally. Export a two-row example with fresh labels or run the same check in CI.
+Two ways to store idempotency keys agree for five requests. The sixth changes the answer. [Replay the last step](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-latest-5), then [switch to a key per approval](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-stored-6) to see four conflicts disappear.
 
-[**Download the kit**](https://github.com/svsd-0001/agent-eval-portfolio/releases/download/trace-keys-v0.1.0/trace-keys-0.1.0.zip) · [See the viewer](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/trace-keys.png) · [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages) · [How it's tested](https://github.com/svsd-0001/agent-eval-portfolio#how-the-counter-is-checked) · [Русский](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/TRACE-RU.md)
+[**Launch demo**](https://svsd-0001.github.io/agent-eval-portfolio/) · [Offline kit](https://github.com/svsd-0001/agent-eval-portfolio/releases/download/trace-keys-v0.1.0/trace-keys-0.1.0.zip) · [Source and tests](https://github.com/svsd-0001/agent-eval-portfolio) · [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages) · [Русский](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/TRACE-RU.md)
 
 ## OpenAI Agents SDK · MCP retries
 
