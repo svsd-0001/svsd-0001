@@ -6,6 +6,12 @@ Two ways to store idempotency keys agree for five requests. The sixth changes th
 
 [**Launch demo**](https://svsd-0001.github.io/agent-eval-portfolio/) · [Offline kit](https://github.com/svsd-0001/agent-eval-portfolio/releases/download/trace-keys-v0.1.0/trace-keys-0.1.0.zip) · [Source and tests](https://github.com/svsd-0001/agent-eval-portfolio) · [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages) · [Русский](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/TRACE-RU.md)
 
+## [Race Lab](https://svsd-0001.github.io/agent-eval-portfolio/race.html) · One order, two labels?
+
+Two workers leave one row in SQLite and send two requests. With a printer that remembers keys, sending local keys prints twice in **12 of 20** schedules. Reading the stored key brings that to **0 of 20**. Make the printer ignore keys and [all 20 print twice](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-stored-all-6).
+
+[**Watch the losing worker send first**](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-local-dedupe-4) · [Reproduce with Node 24](https://github.com/svsd-0001/agent-eval-portfolio#two-workers-one-order) · [480 steps checked](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/race.test.cjs)
+
 ## OpenAI Agents SDK · MCP retries
 
 **svsd-0001** [reported the early retry](https://github.com/openai/openai-agents-python/issues/6840), [checked four MCP versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) and [retested the patch](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446). With 250 ms configured, the median gaps changed from **1.9 to 253.9 ms** and **2.3 to 255.4 ms**.
