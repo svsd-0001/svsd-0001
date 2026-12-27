@@ -1,5 +1,11 @@
 ![SV#SD](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/svsd.svg)
 
+## [OneSend Check](https://github.com/svsd-0001/onesend-check) · Retry testing for Python and TypeScript
+
+Two orders, two labels, both for the same order. A total of two looks correct. OneSend Check shows **A = 2, B = 0** and gives you a replay command.
+
+[Run it locally](https://github.com/svsd-0001/onesend-check#quick-start) · [Test your handler](https://github.com/svsd-0001/onesend-check#test-your-handler) · [Python and Node checks](https://github.com/svsd-0001/onesend-check/actions/workflows/check.yml)
+
 ## [Trace Keys](https://svsd-0001.github.io/agent-eval-portfolio/) · Interactive retry demo
 
 Two ways to store idempotency keys agree for five requests. The sixth changes the answer. [Replay the last step](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-latest-5), then [switch to a key per approval](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-stored-6) to see four conflicts disappear.
