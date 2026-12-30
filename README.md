@@ -15,9 +15,9 @@ I moved `role` to the front of each copy. Same values. Turn three sent the first
 
 Median gap between MCP requests for `-32001` on 0.28.0. I retested the [upstream fix](https://github.com/openai/openai-agents-python/pull/6842) and measured three releases.
 
-[![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
+[![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/retry-gap.svg)](https://github.com/svsd-0001/mcp-retry-timing)
 
-[Report #6840](https://github.com/openai/openai-agents-python/issues/6840) · [Retest](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446) · [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · [45 measurements](https://github.com/svsd-0001/onesend-retry-after/blob/main/samples.txt)
+[Report #6840](https://github.com/openai/openai-agents-python/issues/6840) · [Retest](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446) · [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · [45 measurements](https://github.com/svsd-0001/mcp-retry-timing/blob/main/samples.txt)
 
 **Install succeeds. Import fails.** Omit optional packages and `MemorySession` fails to load. [Report #3204](https://github.com/openai/openai-agents-js/issues/3204) · [Fix #3208](https://github.com/openai/openai-agents-js/pull/3208)
 
@@ -37,7 +37,7 @@ Median gap between MCP requests for `-32001` on 0.28.0. I retested the [upstream
 
 [**Race Lab**](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-local-dedupe-4) · One SQLite row. Two labels in 12 of 20 schedules. [Use the stored key](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-stored-dedupe-6)
 
-[**Checkout replay**](https://github.com/svsd-0001/OneSend) · Two $12 charges. One approval or two? [SQLite demo](https://github.com/svsd-0001/OneSend/blob/main/demo.py)
+[**Checkout replay**](https://github.com/svsd-0001/checkout-replay) · Two $12 charges. One approval or two? [SQLite demo](https://github.com/svsd-0001/checkout-replay/blob/main/demo.py)
 
 ## Test notes
 
