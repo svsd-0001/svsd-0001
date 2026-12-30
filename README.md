@@ -1,52 +1,50 @@
 ![SV#SD](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/svsd.svg)
 
-## [OneSend Check](https://github.com/svsd-0001/onesend-check) · Retry testing for Python and TypeScript
+**SDK reliability · Python & TypeScript**  
+[**Selected work**](https://svsd-0001.github.io/agent-eval-portfolio/work.html) · [Reproductions](https://github.com/svsd-0001/agent-eval-portfolio/tree/main/cases) · [Русский](https://svsd-0001.github.io/agent-eval-portfolio/work.html?lang=ru)
 
-Two orders, two labels, both for the same order. A total of two looks correct. OneSend Check shows **A = 2, B = 0** and gives you a replay command.
+## OpenAI Agents SDK
 
-[Run it locally](https://github.com/svsd-0001/onesend-check#quick-start) · [Test your handler](https://github.com/svsd-0001/onesend-check#test-your-handler) · [Python and Node checks](https://github.com/svsd-0001/onesend-check/actions/workflows/check.yml)
+**Six turns. Twelve messages. The session saved 42.**
 
-## [Trace Keys](https://svsd-0001.github.io/agent-eval-portfolio/) · Interactive retry demo
+I moved `role` to the front of each copy. Same values. Turn three sent the first exchange twice. I retested the fix. Back to 12.
 
-Two ways to store idempotency keys agree for five requests. The sixth changes the answer. [Replay the last step](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-latest-5), then [switch to a key per approval](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-stored-6) to see four conflicts disappear.
+[Replay turn three](https://svsd-0001.github.io/agent-eval-portfolio/work.html?turn=3&once=1&metric=input) · [Before / after](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/cases/README.md#retest-the-fix) · [Report #3212](https://github.com/openai/openai-agents-js/issues/3212) · [Fix #3216](https://github.com/openai/openai-agents-js/pull/3216)
 
-[**Launch demo**](https://svsd-0001.github.io/agent-eval-portfolio/) · [Offline kit](https://github.com/svsd-0001/agent-eval-portfolio/releases/download/trace-keys-v0.1.0/trace-keys-0.1.0.zip) · [Source and tests](https://github.com/svsd-0001/agent-eval-portfolio) · [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages) · [Русский](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/TRACE-RU.md)
+**250 ms configured. 1.74 ms measured.**
 
-## [Race Lab](https://svsd-0001.github.io/agent-eval-portfolio/race.html) · One order, two labels?
-
-Two workers leave one row in SQLite and send two requests. With a printer that remembers keys, sending local keys prints twice in **12 of 20** schedules. Reading the stored key brings that to **0 of 20**. Make the printer ignore keys and [all 20 print twice](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-stored-all-6).
-
-[**Watch the losing worker send first**](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-local-dedupe-4) · [Reproduce with Node 24](https://github.com/svsd-0001/agent-eval-portfolio#two-workers-one-order) · [480 steps checked](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/race.test.cjs)
-
-## OpenAI Agents SDK · MCP retries
-
-**svsd-0001** [reported the early retry](https://github.com/openai/openai-agents-python/issues/6840), [checked four MCP versions](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7893642724) and [retested the patch](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446). With 250 ms configured, the median gaps changed from **1.9 to 253.9 ms** and **2.3 to 255.4 ms**.
-
-[markstuart-oai’s fix](https://github.com/openai/openai-agents-python/pull/6842) shipped in [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0). [GitHub Actions reproduced the change](https://github.com/svsd-0001/onesend-retry-after/actions/runs/52017584637) across three releases.
+Median gap between MCP requests for `-32001` on 0.28.0. I retested the [upstream fix](https://github.com/openai/openai-agents-python/pull/6842) and measured three releases.
 
 [![Median gap in ms for errors -32000, -32001 and control -32603. On version 0.28.0 the gaps were 2.40, 1.74 and 251.55. All three exceeded 250 ms on 0.29.0 and 0.30.0.](https://github.com/svsd-0001/svsd-0001/raw/d724c92f16b30d9c153b974ffa3e53293cc50b25/retry-gap.svg)](https://github.com/svsd-0001/onesend-retry-after)
 
-[Maintainer response](https://github.com/openai/openai-agents-python/issues/6840#issuecomment-7899872880) · [45 release measurements](https://github.com/svsd-0001/onesend-retry-after/blob/a48ab063712c3b7db95e3d27ecd7e449e780641f/samples.txt) · [Reproduce](https://github.com/svsd-0001/onesend-retry-after#reproduce-the-comparison)
+[Report #6840](https://github.com/openai/openai-agents-python/issues/6840) · [Retest](https://github.com/openai/openai-agents-python/pull/6842#issuecomment-7894726446) · [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0) · [45 measurements](https://github.com/svsd-0001/onesend-retry-after/blob/main/samples.txt)
 
-## [OneSend](https://github.com/svsd-0001/OneSend) · Lost replies
+**Install succeeds. Import fails.** Omit optional packages and `MemorySession` fails to load. [Report #3204](https://github.com/openai/openai-agents-js/issues/3204) · [Fix #3208](https://github.com/openai/openai-agents-js/pull/3208)
 
-The mock store records a $12 purchase. The worker exits before the reply. Is the next request a retry or a new purchase?
+## [Review Budget](https://svsd-0001.github.io/agent-eval-portfolio/review.html)
 
-Each call carries the same amount. Each letter identifies an approved purchase.
+**A fixed one more error. B left six fewer.** 100 reviews. 1,000 synthetic tickets. Red marks new errors.
 
-| Calls | Blind retry | OneSend |
-| :--- | ---: | ---: |
-| `AA` · retry | $24 | **$12** |
-| `AB` · new sale | $24 | **$24** |
-| `ABA` · late retry | $36 | **$24** |
+[![Errors left after 100 reviews. A fixed 16 errors and added 8, leaving 92. B fixed 15 and added 1, leaving 86.](https://github.com/svsd-0001/agent-eval-portfolio/raw/1022f1483c51437a1ec79d88c7f1ff2bf1db64ad/cases/review.svg)](https://svsd-0001.github.io/agent-eval-portfolio/review.html)
 
-[30 s replay](https://github.com/svsd-0001/OneSend/blob/main/assets/OneSend-Restart.mp4) · [4,140 patterns, one crash schedule](https://github.com/svsd-0001/OneSend/blob/main/evidence/README.md#scope-of-the-counts) · [Check the export](https://github.com/svsd-0001/OneSend/blob/main/check.py)
+[Change the budget](https://svsd-0001.github.io/agent-eval-portfolio/review.html?n=200) · [Python](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/cases/review.py) · [Cookbook discussion](https://github.com/openai/openai-cookbook/issues/3954#issuecomment-8219417439)
+
+## Tools and demos
+
+[**OneSend Check**](https://github.com/svsd-0001/onesend-check) · Two orders. Two labels. Both for the same order. [Test a handler](https://github.com/svsd-0001/onesend-check#test-your-handler)
+
+[**Trace Keys**](https://svsd-0001.github.io/agent-eval-portfolio/#ARDABA-latest-6) · Two policies agree for five requests. The sixth breaks the tie. [CLI](https://github.com/svsd-0001/agent-eval-portfolio#check-a-trace-without-installing-packages)
+
+[**Race Lab**](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-local-dedupe-4) · One SQLite row. Two labels in 12 of 20 schedules. [Use the stored key](https://svsd-0001.github.io/agent-eval-portfolio/race.html#ABBAAB-stored-dedupe-6)
+
+[**Checkout replay**](https://github.com/svsd-0001/OneSend) · Two $12 charges. One approval or two? [SQLite demo](https://github.com/svsd-0001/OneSend/blob/main/demo.py)
 
 ## Test notes
 
-- [Stripe](https://github.com/stripe/ai/issues/612#issuecomment-8104155651) · Which retries reuse the original request key?
-- [Vercel AI SDK](https://github.com/vercel/ai/issues/26220#issuecomment-8095035123) · Two writes before the first stop check. [Documentation PR](https://github.com/vercel/ai/pull/26829) · [Test](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/step-boundary.test.mjs)
-- [Agentic Commerce Protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/issues/344#issuecomment-8095074016) · When to check a session after a checkout error.
-- [OpenAI Cookbook](https://github.com/openai/openai-cookbook/issues/3332#issuecomment-7874517085) · Ten offline tests on a local patch for keyword extraction and trace timestamps.
+- [OpenAI Python](https://github.com/openai/openai-python/issues/4585#issuecomment-8202746077) · Both fields arrived. The parser silently dropped one. [Independent retest](https://github.com/openai/openai-python/issues/4585#issuecomment-8215323995)
+- [Upload validation](https://github.com/openai/openai-python/issues/4575#issuecomment-8219412824) · A null byte count is valid. The key is required. [108 calls](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/cases/upload-results.json)
+- [Agentic Commerce Protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/pull/349) · 13 references. I reverted each one. The check caught all 13. [Independent retest](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol/pull/349#issuecomment-8202193886)
+- [Vercel AI SDK](https://github.com/vercel/ai/pull/26829) · Two writes before the first stop check. [Test](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/step-boundary.test.mjs)
+- [Stripe](https://github.com/stripe/ai/issues/612#issuecomment-8104155651) · Store only the latest key. A late retry gets a third key. [Test](https://github.com/svsd-0001/agent-eval-portfolio/blob/main/request-identity.test.cjs)
 
-[Checkout fixture](https://github.com/svsd-0001/onesend-retry-after) · [Experiment log](https://github.com/svsd-0001/agent-eval-portfolio)
+[**Request a review**](https://github.com/svsd-0001/agent-eval-portfolio/issues/new?title=Review%20request&body=Public%20issue.%20Synthetic%20data%20only.%20No%20credentials%2C%20customer%20data%20or%20production%20logs.%0A%0ASDK%20and%20version%0A%0AExpected%20result%0A%0AObserved%20result%0A%0AMinimal%20example%0A) · Public issue. Synthetic examples only.
